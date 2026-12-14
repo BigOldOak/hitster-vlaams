@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#17243a">
+  <meta name="description" content="Vlaamse Hitster">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <title>Vlaamse Hitster</title>
+</head>
+<body>
+  <main class="app">
+    <header class="brand"><span class="record">♫</span><span>Vlaamse Hitster</span></header>
+    <section id="setup" class="panel hidden">
+      <h1>Verbind met Spotify</h1>
+      <p>Eenmalig aanmelden. Daarna kan je kaarten scannen en muziek afspelen via je Spotify-app.</p>
+      <label for="clientId">Spotify Client ID</label>
+      <input id="clientId" autocomplete="off" placeholder="Plak hier je Client ID">
+      <button id="saveClient" class="primary">Opslaan</button>
+      <p class="hint">Je Client ID is geen wachtwoord. De app bewaart hem alleen op dit toestel.</p>
+    </section>
+    <section id="home" class="panel hidden">
+      <div class="statusline"><span id="statusDot" class="dot"></span><span id="status">Niet verbonden</span></div>
+      <button id="connect" class="primary">Verbind Spotify</button>
+      <button id="scan" class="secondary" disabled>Scan een kaart</button>
+      <button id="settings" class="quiet">Instellingen</button>
+    </section>
+    <section id="player" class="panel hidden">
+      <div class="pulse"><span></span><span></span><span></span><span></span><span></span></div>
+      <p id="playerStatus" class="player-status">Klaar om te spelen</p>
+      <div class="controls">
+        <button id="toggle" class="play" aria-label="Pauzeer of hervat">▶</button>
+        <button id="newCard" class="new-card">Nieuwe kaart</button>
+      </div>
+    </section>
+    <section id="scanner" class="panel hidden">
+      <div class="scanner-head"><h1>Scan een kaart</h1><button id="closeScanner" class="x">×</button></div>
+      <div class="camera-wrap"><video id="video" playsinline muted></video><div class="scan-frame"></div></div>
+      <p id="scanMessage" class="hint">Richt de camera op de QR-code.</p>
+      <label class="file-label">Of kies een foto <input id="imagePicker" type="file" accept="image/*" capture="environment"></label>
+    </section>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
