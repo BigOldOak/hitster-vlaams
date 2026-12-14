@@ -2,7 +2,7 @@ const $ = id => document.getElementById(id);
 const sections = ["setup","home","player","scanner"];
 const scopes = "user-modify-playback-state";
 let accessToken = null, refreshToken = null, expiresAt = 0, stream = null, scanning = false, animationId = null, lastScan = 0;
-const clientKey = "vh_client_id";
+const clientKey = "a83e4936f05a413099b8da535265dfdb";
 const redirectUri = location.origin + location.pathname;
 const enc = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const show = id => { sections.forEach(s => $(s).classList.toggle("hidden",s!==id)); };
